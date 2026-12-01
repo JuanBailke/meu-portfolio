@@ -1,1 +1,52 @@
 
+<section class="hero" aria-labelledby="hero-title">
+  <p class="eyebrow">Portfólio • GitHub &amp; LinkedIn</p>
+  <h1 id="hero-title">{{ nome() }}</h1>
+  <p class="role">{{ cargo() }}</p>
+  <p class="bio">{{ resumo() }}</p>
+
+  <div class="actions">
+    <a class="btn btn-primary" routerLink="/projetos">Ver projetos</a>
+    <a class="btn btn-secondary" routerLink="/conhecimentos">Conhecimentos</a>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="stack-title">
+  <h2 id="stack-title" class="section-title">Foco principal</h2>
+  <ul class="chips">
+    @for (item of highlights(); track item) {
+      <li class="chip">{{ item }}</li>
+    }
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="featured-title">
+  <div class="section-header">
+    <h2 id="featured-title" class="section-title">Destaques no GitHub</h2>
+    <a class="link-inline" routerLink="/projetos">Ver todos →</a>
+  </div>
+
+  <div class="cards-grid">
+    @for (projeto of projetosDestaque(); track projeto.titulo) {
+      <article class="card">
+        <h3>{{ projeto.titulo }}</h3>
+        <p>{{ projeto.resumo }}</p>
+
+        <ul class="tags">
+          @for (tech of projeto.stack; track tech) {
+            <li class="tag">{{ tech }}</li>
+          }
+        </ul>
+
+        <a
+          class="card-link"
+          [href]="projeto.repoUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Abrir no GitHub ↗
+        </a>
+      </article>
+    }
+  </div>
+</section>
