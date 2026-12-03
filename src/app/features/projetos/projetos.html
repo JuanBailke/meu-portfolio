@@ -1,1 +1,68 @@
-<p>projetos works!</p>
+<section class="projects-page" aria-labelledby="projects-title">
+  <header class="page-header">
+    <p class="eyebrow">Repositórios &amp; Estudos</p>
+    <h1 id="projects-title">Projetos</h1>
+    <p class="subtitle">
+      Projetos desenvolvidos e em evolução com foco em Java, Angular e boas práticas de arquitetura.
+    </p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filtrar projetos por tecnologia">
+    @for (cat of categorias; track cat) {
+      <button
+        type="button"
+        class="filter-btn"
+        [class.active]="filtroSelecionado() === cat"
+        (click)="selecionarFiltro(cat)"
+      >
+        {{ cat }}
+      </button>
+    }
+  </div>
+
+  <div class="projects-grid">
+    @for (projeto of projetosFiltrados(); track projeto.id) {
+      <article class="project-card">
+        <div class="card-top">
+          <span class="badge-category">{{ projeto.categoria }}</span>
+          @if (projeto.destaque) {
+            <span class="badge-featured">Destaque</span>
+          }
+        </div>
+
+        <h2>{{ projeto.nome }}</h2>
+        <p class="project-desc">{{ projeto.resumo }}</p>
+
+        <ul class="stack-list">
+          @for (tech of projeto.stack; track tech) {
+            <li class="stack-item">{{ tech }}</li>
+          }
+        </ul>
+
+        <div class="card-actions">
+          <a
+            class="btn-link"
+            [href]="projeto.repoUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver no GitHub ↗
+          </a>
+
+          @if (projeto.demoUrl) {
+            <a
+              class="btn-link secondary"
+              [href]="projeto.demoUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Demo ↗
+            </a>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p class="empty-state">Nenhum projeto encontrado para esse filtro ainda.</p>
+    }
+  </div>
+</section>

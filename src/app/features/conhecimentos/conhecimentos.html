@@ -1,1 +1,36 @@
-<p>conhecimentos works!</p>
+<section class="skills-page" aria-labelledby="skills-title">
+  <header class="page-header">
+    <p class="eyebrow">Stack &amp; Competências</p>
+    <h1 id="skills-title">Conhecimentos</h1>
+    <p class="subtitle">
+      Tecnologias e ferramentas que utilizo no dia a dia de estudos e projetos com foco em Java e Angular.
+    </p>
+  </header>
+
+  <div class="filters" role="group" aria-label="Filtrar conhecimentos por área">
+    @for (area of areas; track area) {
+      <button
+        type="button"
+        class="filter-btn"
+        [class.active]="filtroArea() === area"
+        (click)="selecionarArea(area)"
+      >
+        {{ area }}
+      </button>
+    }
+  </div>
+
+  <div class="skills-grid">
+    @for (skill of itensFiltrados(); track skill.nome) {
+      <article class="skill-card">
+        <div class="skill-top">
+          <span class="badge-area">{{ skill.area }}</span>
+          <span class="badge-level">{{ skill.nivel }}</span>
+        </div>
+
+        <h2>{{ skill.nome }}</h2>
+        <p>{{ skill.descricao }}</p>
+      </article>
+    }
+  </div>
+</section>
