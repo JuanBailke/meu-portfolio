@@ -97,6 +97,10 @@ a {
   text-align: center;
 }
 
+.list-link:hover {
+  color: var(--accent);
+}
+
 @media (min-width: 768px) {
   .container {
     padding: 0 1.5rem;

@@ -14,6 +14,7 @@ interface DestaqueProjeto {
   styleUrl: './home.scss',
   templateUrl: './home.html',
 })
+
 export class Home {
   protected readonly nome = signal('Juan Bailke');
   protected readonly cargo = signal('Desenvolvedor Java e Angular');
@@ -25,7 +26,8 @@ export class Home {
     'Java & Spring Boot',
     'Angular & TypeScript',
     'APIs Rest & GitHub',
-    'Design Mobile-First',
+    'Docker & PostgreSQL',
+    'Cloud & DevOps',
   ]);
 
   protected readonly projetosDestaque = signal<DestaqueProjeto[]>([
