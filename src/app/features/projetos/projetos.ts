@@ -1,4 +1,8 @@
-import { Component, computed, signal } from '@angular/core';
+import { Component, computed, inject, PLATFORM_ID, signal } from '@angular/core';
+import { GithubService, ProjetoPortifolio } from '../../core/services/github';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { catchError, finalize, of } from 'rxjs';
+import { isPlatformBrowser } from '@angular/common';
 
 export interface ProjetoItem {
   id: string;
@@ -20,41 +24,28 @@ type FiltroCategoria = 'Todos' | 'Java' | 'Angular' | 'Full Stack';
   templateUrl: './projetos.html',
 })
 export class Projetos {
+  private readonly githubService = inject(GithubService);
+  private readonly platformId = inject(PLATFORM_ID);
+
   protected readonly categorias: FiltroCategoria[] = ['Todos', 'Java', 'Angular', 'Full Stack'];
 
   protected readonly filtroSelecionado = signal<FiltroCategoria>('Todos');
 
-  protected readonly projetos = signal<ProjetoItem[]>([
-    {
-      id: 'meu-portfolio',
-      nome: 'Meu Portfólio (Angular + SSR/SSG)',
-      resumo:
-        'Site pessoal mobile-first para apresentar projetos e conhecimentos, com acesso rápido via QR Code no LinkedIn.',
-      stack: ['Angular', 'TypeScript', 'SCSS'],
-      categoria: 'Angular',
-      repoUrl: 'https://github.com/JuanBailke/meu-portfolio',
-      destaque: true,
-    },
-    /*
-    {
-      id: 'api-projetos-java',
-      nome: 'API de Portfólio & GitHub',
-      resumo:
-        'Serviço backend em Java / Spring Boot planejado para integrar dados do GitHub e funcionalidades futuras.',
-      stack: ['Java', 'Spring Boot', 'REST API'],
-      categoria: 'Java',
-      repoUrl: 'https://github.com/JuanBailke',
-    },*/
-    {
-      id: 'meu-gestor',
-      nome: 'Meu Gestor (API Backend)',
-      resumo:
-        'Uma API RESTful desenvolvida em Java e Spring Boot para gestão inteligente de links, artigos e cursos, focada em resolver o problema de "acumulação de abas" e procrastinação.',
-      stack: ['Java', 'Spring Boot', 'OAuth2', 'JWT', 'REST API', 'JPA', 'PostgreSQL'],
-      categoria: 'Java',
-      repoUrl: 'https://github.com/JuanBailke/meu-gestor',
-    }
-  ]);
+  protected readonly carregando = signal(true);
+  protected readonly erroCarregamento = signal(false);
+
+  protected readonly projetos = toSignal(
+    !isPlatformBrowser(this.platformId)
+      ? of<ProjetoPortifolio[]>([])
+      : this.githubService.listarProjetos().pipe(
+        catchError(() => {
+          this.erroCarregamento.set(true);
+          return of<ProjetoPortifolio[]>([]);
+        }),
+        finalize(() => this.carregando.set(false))
+      ),
+    { initialValue: [] }
+  );
 
   protected readonly projetosFiltrados = computed(() => {
     const filtro = this.filtroSelecionado();

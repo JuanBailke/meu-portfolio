@@ -3,7 +3,7 @@
     <p class="eyebrow">Repositórios &amp; Estudos</p>
     <h1 id="projects-title">Projetos</h1>
     <p class="subtitle">
-      Projetos desenvolvidos e em evolução com foco em Java, Angular e boas práticas de arquitetura.
+      Repositórios públicos carregados do GitHub com foco em Java, Angular e boas práticas de arquitetura.
     </p>
   </header>
 
@@ -20,49 +20,54 @@
     }
   </div>
 
-  <div class="projects-grid">
-    @for (projeto of projetosFiltrados(); track projeto.id) {
-      <article class="project-card">
-        <div class="card-top">
-          <span class="badge-category">{{ projeto.categoria }}</span>
-          @if (projeto.destaque) {
-            <span class="badge-featured">Destaque</span>
-          }
-        </div>
+  @if (erroCarregamento()) {
+    <p class="empty-state">
+      Não foi possível carregar os projetos do GitHub agora. Tente novamente em instantes.
+    </p>
+  } @else if (carregando()) {
+    <p class="empty-state">Carregando repositórios do GitHub...</p>
+  } @else {
+    <div class="projects-grid">
+      @for (projeto of projetosFiltrados(); track projeto.id) {
+        <article class="project-card">
+          <div class="card-top">
+            <span class="badge-category">{{ projeto.categoria }}</span>
+          </div>
 
-        <h2>{{ projeto.nome }}</h2>
-        <p class="project-desc">{{ projeto.resumo }}</p>
+          <h2>{{ projeto.nome }}</h2>
+          <p class="project-desc">{{ projeto.resumo }}</p>
 
-        <ul class="stack-list">
-          @for (tech of projeto.stack; track tech) {
-            <li class="stack-item">{{ tech }}</li>
-          }
-        </ul>
+          <ul class="stack-list">
+            @for (tech of projeto.stack; track tech) {
+              <li class="stack-item">{{ tech }}</li>
+            }
+          </ul>
 
-        <div class="card-actions">
-          <a
-            class="btn-link"
-            [href]="projeto.repoUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Ver no GitHub ↗
-          </a>
-
-          @if (projeto.demoUrl) {
+          <div class="card-actions">
             <a
-              class="btn-link secondary"
-              [href]="projeto.demoUrl"
+              class="btn-link"
+              [href]="projeto.repoUrl"
               target="_blank"
               rel="noopener noreferrer"
             >
-              Demo ↗
+              Ver no GitHub ↗
             </a>
-          }
-        </div>
-      </article>
-    } @empty {
-      <p class="empty-state">Nenhum projeto encontrado para esse filtro ainda.</p>
-    }
-  </div>
+
+            @if (projeto.demoUrl) {
+              <a
+                class="btn-link secondary"
+                [href]="projeto.demoUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Demo ↗
+              </a>
+            }
+          </div>
+        </article>
+      } @empty {
+        <p class="empty-state">Nenhum projeto encontrado para esse filtro.</p>
+      }
+    </div>
+  }
 </section>
