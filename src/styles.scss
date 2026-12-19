@@ -1,12 +1,21 @@
 /* You can add global styles to this file, and also import other style files */
-:root {
-  --bg: #0f172a;
+:root,
+:root[data-theme='light'] {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --accent: #0284c7;
+  --border: #cbd5e1;
+}
+
+:root[data-theme='dark'] {
+  --bg: #0a031d;
   --surface: #1e293b;
   --text: #f8fafc;
   --muted: #94a3b8;
   --accent: #38bdf8;
   --border: #334155;
-  --radius: 12px;
 }
 
 *,
@@ -43,7 +52,7 @@ a {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: rgba(15, 23, 42, 0.92);
+  background-color: var(--bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
