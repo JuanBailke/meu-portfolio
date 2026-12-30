@@ -17,17 +17,22 @@ interface DestaqueProjeto {
 
 export class Home {
   protected readonly nome = signal('Juan Bailke');
-  protected readonly cargo = signal('Desenvolvedor Java e Angular');
+  protected readonly cargo = signal('Desenvolvedor Backend Java | Spring Boot, Spring Security e APIs REST — Campinas/SP');
   protected readonly resumo = signal(
-    'Construo aplicações web responsivas e APIs bem estruturadas, unindo frontend em Angular e backend em Java.'
+    'Formado em Análise e Desenvolvimento de Sistemas pelo IFSP (2024) e pós-graduando em Tecnologia Java na UTFPR. Construo APIs REST com Spring Boot, JPA/Hibernate e PostgreSQL, com autenticação JWT/OAuth2, testes com JUnit/Mockito e Docker. Venho de cinco anos de Service Desk na Kyndryl — sei o que um sistema precisa para ser fácil de suportar.'
   );
 
   protected readonly highlights = signal<string[]>([
     'Java & Spring Boot',
     'Angular & TypeScript',
-    'APIs Rest & GitHub',
-    'Docker & PostgreSQL',
-    'Cloud & DevOps',
+    'JWT/OAuth2 & Spring Security',
+    'SQL & NoSQL',
+    'Java EE/EJB',
+    'APIs Rest',
+    'GitHub',
+    'Docker',
+    'Cloud',
+    'DevOps',
   ]);
 
   protected readonly projetosDestaque = signal<DestaqueProjeto[]>([

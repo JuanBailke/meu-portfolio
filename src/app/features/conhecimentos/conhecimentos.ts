@@ -32,22 +32,46 @@ export class Conhecimentos {
       descricao: 'Construção de APIs REST, organização em camadas e integrações.',
     },
     {
-      nome: 'JWT & Spring Security',
+      nome: 'JWT/OAuth2 & Spring Security',
       area: 'Backend',
       nivel: 'Em evolução',
       descricao: 'Autenticação, autorização e proteção de endpoints.',
-    },
-    {
-      nome: 'C# & Unity',
-      area: 'Backend',
-      nivel: 'Em evolução',
-      descricao: 'Desenvolvimento de jogos, scripts e lógica de programação.',
     },
     {
       nome: 'Angular & TypeScript',
       area: 'Frontend',
       nivel: 'Em evolução',
       descricao: 'Componentes, rotas, signals, formulários e interfaces responsivas.',
+    },
+    {
+      nome: 'MySQL & PostgreSQL',
+      area: 'Ferramentas',
+      nivel: 'Prática contínua',
+      descricao: 'Modelagem de dados, consultas SQL e integração com aplicações.',
+    },
+    {
+      nome: 'Git & GitHub',
+      area: 'Ferramentas',
+      nivel: 'Prática contínua',
+      descricao: 'Versionamento, histórico de commits e publicação de repositórios.',
+    },
+    {
+      nome: 'Azure (AZ-900)',
+      area: 'Ferramentas',
+      nivel: 'Em evolução',
+      descricao: 'Serviços em nuvem, gerenciamento de recursos e segurança.',
+    },
+    {
+      nome: 'AWS',
+      area: 'Ferramentas',
+      nivel: 'Em evolução',
+      descricao: 'Serviços em nuvem, gerenciamento de recursos e segurança.',
+    },
+    {
+      nome: 'JUnit & Mockito',
+      area: 'Ferramentas',
+      nivel: 'Em evolução',
+      descricao: 'Testes unitários, mocks e validação de comportamento.',
     },
     {
       nome: 'JavaScript & Node.js',
@@ -58,33 +82,33 @@ export class Conhecimentos {
     {
       nome: 'HTML5 & SCSS (Mobile-First)',
       area: 'Frontend',
-      nivel: 'Base sólida',
+      nivel: 'Em evolução',
       descricao: 'Layouts adaptáveis para celular, grid/flexbox e acessibilidade básica.',
-    },
-    {
-      nome: 'Git & GitHub',
-      area: 'Ferramentas',
-      nivel: 'Prática contínua',
-      descricao: 'Versionamento, histórico de commits e publicação de repositórios.',
     },
     {
       nome: 'Docker & Docker Compose',
       area: 'Ferramentas',
-      nivel: 'Em evolução',
+      nivel: 'Prática contínua',
       descricao: 'Criação de containers, imagens e orquestração de serviços.',
     },
     {
       nome: 'Postman & Insomnia',
       area: 'Ferramentas',
-      nivel: 'Base sólida',
+      nivel: 'Prática contínua',
       descricao: 'Testes de APIs REST, envio de requisições e análise de respostas.',
     },
     {
-      nome: 'MySQL & PostgreSQL',
+      nome: 'NoSQL & MongoDB',
       area: 'Ferramentas',
-      nivel: 'Prática contínua',
-      descricao: 'Modelagem de dados, consultas SQL e integração com aplicações.',
-    }
+      nivel: 'Base sólida',
+      descricao: 'Modelagem de dados não relacionais, consultas e integração com aplicações.',
+    },
+    {
+      nome: 'C# & Unity',
+      area: 'Backend',
+      nivel: 'Em evolução',
+      descricao: 'Desenvolvimento de jogos, scripts e lógica de programação.',
+    },
   ]);
 
   protected readonly itensFiltrados = computed(() => {
