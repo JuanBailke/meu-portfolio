@@ -43,14 +43,14 @@ export class Home {
       repoUrl: 'https://github.com/JuanBailke/Meu-Gestor',
     },
     {
-      titulo: 'Car Town Clone - TCC',
-      resumo: 'Clone do jogo CarTown para apresentação do meu TCC.',
-      stack: ['C#', 'Unity'],
-      repoUrl: 'https://github.com/JuanBailke/CarTown-Clone'
+      titulo: 'Controle Financeiro',
+      resumo: 'Sistema para controle financeiro pessoal.',
+      stack: ['Java', 'Spring Boot', 'PostgreSQL', 'JPA', 'Hibernate', 'Spring Security', 'JWT', 'Swagger'],
+      repoUrl: 'https://github.com/JuanBailke/Controle-Financeiro'
     },
     {
       titulo: 'Portfólio Pessoal',
-      resumo: 'Projeto de portfólio pessoal, utilizando integrações com Angular e Spring Boot.',
+      resumo: 'Este site: Projeto de portfólio pessoal, utilizando integrações com Angular e Spring Boot.',
       stack: ['Angular', 'TypeScript'],
       repoUrl: 'https://github.com/JuanBailke/meu-portfolio'
     }

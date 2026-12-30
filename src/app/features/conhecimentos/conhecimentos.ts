@@ -2,12 +2,12 @@ import { Component, computed, signal } from '@angular/core';
 
 export interface ConhecimentoItem {
   nome: string;
-  area: 'Backend' | 'Frontend' | 'Ferramentas';
+  area: 'Backend' | 'Frontend' | 'Ferramentas' | 'DevOps e Nuvem' | 'Dados' | 'Testes e Qualidade';
   nivel: 'Base sólida' | 'Em evolução' | 'Prática contínua';
   descricao: string;
 }
 
-type FiltroArea = 'Todos' | 'Backend' | 'Frontend' | 'Ferramentas';
+type FiltroArea = 'Todos' | 'Backend' | 'Frontend' | 'Ferramentas' | 'DevOps e Nuvem' | 'Dados' | 'Testes e Qualidade';
 @Component({
   imports: [],
   selector: 'app-conhecimentos',
@@ -19,6 +19,9 @@ export class Conhecimentos {
     'Todos',
     'Backend',
     'Frontend',
+    'DevOps e Nuvem',
+    'Dados',
+    'Testes e Qualidade',
     'Ferramentas',
   ];
 
@@ -45,31 +48,31 @@ export class Conhecimentos {
     },
     {
       nome: 'MySQL & PostgreSQL',
-      area: 'Ferramentas',
+      area: 'Dados',
       nivel: 'Prática contínua',
       descricao: 'Modelagem de dados, consultas SQL e integração com aplicações.',
     },
     {
       nome: 'Git & GitHub',
-      area: 'Ferramentas',
+      area: 'DevOps e Nuvem',
       nivel: 'Prática contínua',
       descricao: 'Versionamento, histórico de commits e publicação de repositórios.',
     },
     {
       nome: 'Azure (AZ-900)',
-      area: 'Ferramentas',
+      area: 'DevOps e Nuvem',
       nivel: 'Em evolução',
       descricao: 'Serviços em nuvem, gerenciamento de recursos e segurança.',
     },
     {
       nome: 'AWS',
-      area: 'Ferramentas',
+      area: 'DevOps e Nuvem',
       nivel: 'Em evolução',
       descricao: 'Serviços em nuvem, gerenciamento de recursos e segurança.',
     },
     {
       nome: 'JUnit & Mockito',
-      area: 'Ferramentas',
+      area: 'Testes e Qualidade',
       nivel: 'Em evolução',
       descricao: 'Testes unitários, mocks e validação de comportamento.',
     },
@@ -87,7 +90,7 @@ export class Conhecimentos {
     },
     {
       nome: 'Docker & Docker Compose',
-      area: 'Ferramentas',
+      area: 'DevOps e Nuvem',
       nivel: 'Prática contínua',
       descricao: 'Criação de containers, imagens e orquestração de serviços.',
     },
@@ -99,7 +102,7 @@ export class Conhecimentos {
     },
     {
       nome: 'NoSQL & MongoDB',
-      area: 'Ferramentas',
+      area: 'Dados',
       nivel: 'Base sólida',
       descricao: 'Modelagem de dados não relacionais, consultas e integração com aplicações.',
     },
@@ -108,6 +111,30 @@ export class Conhecimentos {
       area: 'Backend',
       nivel: 'Em evolução',
       descricao: 'Desenvolvimento de jogos, scripts e lógica de programação.',
+    },
+    {
+      nome: 'Testes unitários e Integração',
+      area: 'Testes e Qualidade',
+      nivel: 'Em evolução',
+      descricao: 'Garantia de qualidade, validação de funcionalidades e cobertura de código.',
+    },
+    {
+      nome: 'Swagger & OpenAPI',
+      area: 'Testes e Qualidade',
+      nivel: 'Em evolução',
+      descricao: 'Documentação de APIs REST, testes e integração.',
+    },
+    {
+      nome: 'SCRUM & Kanban',
+      area: 'Ferramentas',
+      nivel: 'Base sólida',
+      descricao: 'Metodologias ágeis, planejamento de sprints e gestão de tarefas.',
+    },
+    {
+      nome: 'Jira & ServiceNow',
+      area: 'Ferramentas',
+      nivel: 'Base sólida',
+      descricao: 'Gerenciamento de projetos, acompanhamento de tarefas e registro de incidentes.',
     },
   ]);
 
